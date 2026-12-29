@@ -1,0 +1,116 @@
+:root {
+  --text: #1a211e;
+  --muted: #52605a;
+  --accent: #1c6650;
+  --accent-dark: #0f4334;
+  --tint: #eff5f2;
+  --line: #d9dfdc;
+  --button-line: #c3ccc8;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--text);
+  font: 400 17px/1.6 Figtree, system-ui, sans-serif;
+}
+
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3, b { font-weight: 600; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-dark); text-decoration: underline; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.page {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 72px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 56px 24px 24px;
+}
+
+/* Sidebar */
+.sidebar { position: sticky; top: 56px; align-self: start; }
+.portrait { display: block; width: 100%; max-width: 240px; height: auto; border-radius: 6px; }
+.sidebar h1 { margin: 22px 0 12px; font-size: 30px; line-height: 1.15; }
+.roles { color: var(--muted); line-height: 1.45; }
+.roles p + p { margin-top: 8px; }
+.icons { display: flex; gap: 4px; margin: 12px 0 8px -11px; }
+.icons a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--text); }
+.icons a:hover { color: var(--accent); }
+.icons svg { width: 21px; height: 21px; }
+.sidebar nav a { display: flex; align-items: center; min-height: 40px; }
+
+/* Sections */
+.bio { padding-bottom: 44px; font-size: 19px; line-height: 1.65; }
+.bio p + p { margin-top: 18px; }
+section { padding: 44px 0 48px; border-top: 1px solid var(--line); }
+h2 { margin-bottom: 24px; font-size: 25px; line-height: 1.2; }
+
+/* Updates */
+.updates { margin: 0; padding: 0; list-style: none; }
+.updates li { display: grid; grid-template-columns: 126px minmax(0, 1fr); }
+.updates li + li { margin-top: 14px; }
+.updates time { color: var(--muted); }
+
+/* Research */
+.paper + .paper { margin-top: 40px; }
+.paper h3 { margin: 8px 0 6px; font-size: 19px; line-height: 1.35; text-wrap: pretty; }
+.paper-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--muted); font-size: 15px; }
+.tag { padding: 2px 10px; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 600; }
+.authors { color: var(--muted); font-size: 16px; line-height: 1.5; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.links a, summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--button-line);
+  border-radius: 6px;
+  font-size: 15px;
+}
+.links a:hover, summary:hover { border-color: var(--accent); text-decoration: none; }
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+details { display: contents; }
+details::details-content { flex: 1 0 100%; min-width: 0; }
+details:not([open])::details-content { display: none; }
+details[open] summary { background: var(--tint); }
+details p { margin-top: 4px; padding: 14px 16px; border-radius: 6px; background: var(--tint); font-size: 16px; }
+
+/* Experience and education */
+.role + .role { margin-top: 22px; }
+.role header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; }
+.role h3 { font-size: 17px; }
+.role time, .role header p, .role > p { color: var(--muted); font-size: 16px; }
+.education p + p { margin-top: 14px; }
+.education span { color: var(--muted); }
+
+footer { padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+
+@media (max-width: 820px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 32px; }
+  .sidebar { position: static; }
+  .portrait { max-width: 200px; }
+  .sidebar nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+  .bio { font-size: 18px; }
+}
+
+@media (max-width: 520px) {
+  .updates li { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* On short screens the sidebar would be cut off, so let it scroll with the page */
+@media (max-height: 740px) {
+  .sidebar { position: static; }
+}
